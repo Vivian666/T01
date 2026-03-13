@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BX数字业务门户网站</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+  <script src="https://unpkg.com/element-plus/dist/index.full.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus/dist/index.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@element-plus/icons-vue@2.3.1/dist/index.css" />
+  <script src="https://unpkg.com/@element-plus/icons-vue@2.3.1/dist/index.iife.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    :root {
+      --primary-color: #E65100;
+      --dark-gray: #333333;
+      --light-gray: #F5F5F5;
+      --white: #FFFFFF;
+      --notification-red: #FF5252;
+    }
+
+    html, body {
+      height: 100%;
+      color: var(--dark-gray);
+      line-height: 1.6;
+    }
+
+    #app {
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--dark-gray);
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary-color);
+    }
+    
+    .nav-link.active {
+      color: var(--primary-color);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    
+    .footer-link {
+      font-size: 14px;
+      color: #666;
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-link:hover {
+      color: var(--primary-color);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+    }
+    
+    @media (max-width: 1200px) {
+      .icon-grid {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+    }
+    
+    @media (max-width: 992px) {
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .desktop-nav {
+        display: none;
+      }
+      
+      .hero-section {
+        grid-template-columns: 1fr !important;
+        text-align: center;
+        padding: 40px 20px !important;
+      }
+      
+      .main-content {
+        grid-template-columns: 1fr !important;
+      }
+      
+      .icon-grid {
+        grid-template-columns: repeat(6, 1fr) !important;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .icon-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 5px !important;
+      }
+      
+      .footer-content {
+        flex-direction: column !important;
+        text-align: center;
+      }
+      
+      .footer-links {
+        justify-content: center !important;
+      }
+      
+      .brand {
+        font-size: 16px !important;
+      }
+      
+      .hero-section h1 {
+        font-size: 28px !important;
+      }
+      
+      .hero-section p {
+        font-size: 16px !important;
+      }
+      
+      header > div {
+        gap: 15px !important;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .icon-grid {
+        grid-template-columns: repeat(3, 1fr) !important;
+      }
+      
+      .header-icons {
+        gap: 15px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- 顶部导航栏 -->
+    <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--white); border-bottom: 1px solid #eee; padding: 0 20px;">
+      <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 70px;">
+        <div class="brand" style="font-weight: bold; font-size: 18px; color: #000;">
+          BX数字业务门户网站
+        </div>
+        
+        <div class="desktop-nav" style="display: flex; gap: 40px;">
+          <a href="#" class="nav-link active">首页</a>
+          <a href="#" class="nav-link">我的服务</a>
+        </div>
+        
+        <div class="mobile-menu-btn">
+          <el-icon size="24"><Menu /></el-icon>
+        </div>
+        
+        <div class="header-icons" style="display: flex; align-items: center; gap: 25px;">
+          <div style="position: relative;">
+            <el-icon size="20"><bell /></el-icon>
+            <span style="position: absolute; top: -6px; right: -8px; background: var(--notification-red); color: white; border-radius: 10px; min-width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: 10px; line-height: 1; padding: 0 2px;">13</span>
+          </div>
+          <el-icon size="20"><globe /></el-icon>
+          <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+            白
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主视觉横幅区 -->
+    <section class="hero-section" style="margin-top: 70px; background: var(--primary-color); color: white; padding: 60px 20px;">
+      <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;">
+        <div>
+          <h1 style="font-size: 36px; margin-bottom: 15px; line-height: 1.3;">欢迎使用数字业务门户</h1>
+          <p style="font-size: 18px; opacity: 0.9;">您个性化的税务、法律与公司事务一体化解决方案</p>
+        </div>
+        
+        <div class="icon-grid" style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;">
+          <div v-for="(icon, index) in iconMatrix" :key="index" 
+               :style="{ background: icon.bg, padding: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center' }">
+            <el-icon color="white" size="24">
+              <component :is="icon.icon" />
+            </el-icon>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主体内容区 -->
+    <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 7fr 3fr; gap: 40px;">
+      <!-- 左栏 -->
+      <div>
+        <!-- 平台简介 -->
+        <div style="margin-bottom: 40px;">
+          <p style="font-size: 16px; color: #666;">
+            一个面向BX现有客户的在线服务平台，可随时随地与BX项目团队沟通并下达指令、访问企业记录等。通过该平台，您可在线与我们的项目团队协作，高效完成各项工作。
+          </p>
+        </div>
+
+        <!-- 我的服务模块 -->
+        <div style="margin-bottom: 40px;">
+          <h2 style="font-size: 22px; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid #eee;">我的服务</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;" 
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><headset /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">企业服务</span>
+            </el-card>
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;"
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><transfer /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">香港利得税</span>
+            </el-card>
+          </div>
+        </div>
+
+        <!-- 其他服务模块 -->
+        <div>
+          <h2 style="font-size: 22px; margin-bottom: 15px; padding-bottom: 8px; border-bottom: 1px solid #eee;">其他服务</h2>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;"
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><trend-charts /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">薪酬服务</span>
+            </el-card>
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;"
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><user-filled /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">人力资源服务</span>
+            </el-card>
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;"
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><monitor /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">会计服务</span>
+            </el-card>
+            <el-card class="card-hover" style="cursor: pointer; transition: all 0.3s;"
+                     :body-style="{ padding: '20px', display: 'flex', alignItems: 'center', gap: '15px' }">
+              <el-icon size="32" color="var(--primary-color)"><document /></el-icon>
+              <span style="font-size: 16px; font-weight: 500;">资产管理服务</span>
+            </el-card>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右栏 -->
+      <div style="display: flex; flex-direction: column; gap: 30px;">
+        <!-- 学习模块 -->
+        <el-card>
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+            <el-icon size="40" color="var(--primary-color)"><reading /></el-icon>
+            <h2 style="font-size: 22px;">学习</h2>
+          </div>
+          <p style="color: #666; font-size: 15px;">
+            本平台提供涵盖各类在线课程的税务、法律及其他商业知识模块。此学习模块帮助个人与企业紧跟关键法规变化，在快速变化的商业环境中保持领先。通过执业税务师、律师和会计师制作的 CPD 认证视频与研讨会，选择主题在线观看并获取额外资源。
+          </p>
+        </el-card>
+
+        <!-- 商业信息模块 -->
+        <el-card>
+          <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+            <el-icon size="40" color="var(--primary-color)"><folder /></el-icon>
+            <h2 style="font-size: 22px;">商业信息</h2>
+          </div>
+          <p style="color: #666; font-size: 15px;">
+            东盟已成为全球前五大经济体之一，世界各地公司正寻求拓展其在东盟的业务运营。在开始于东盟开展业务前做好准备。下载我们的东盟报告以获取更多信息。
+          </p>
+        </el-card>
+      </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer style="background: var(--light-gray); padding: 30px 20px;">
+      <div style="max-width: 1200px; margin: 0 auto;">
+        <p style="font-size: 13px; color: #666; margin-bottom: 15px;">*本门户系与BX合伙人律师事务所合作开发。</p>
+        
+        <div class="footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+          <p style="font-size: 14px; color: #666;">
+            © 2026 BX版权所有。详情请见 <a href="http://www.BX.com/structure" style="color: var(--primary-color); text-decoration: none;">http://www.BX.com/structure。</a>
+          </p>
+          
+          <div class="footer-links" style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <a href="#" class="footer-link">联系我们</a>
+            <a href="#" class="footer-link">免责声明</a>
+            <a href="#" class="footer-link">使用条款</a>
+            <a href="#" class="footer-link">隐私声明</a>
+            <a href="#" class="footer-link">开源软件</a>
+            <a href="#" class="footer-link">Cookie 政策</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const { createApp, ref, h } = Vue;
+    
+    const app = createApp({
+      setup() {
+        const iconMatrix = ref([
+          { icon: ElementPlusIconsVue.Lightbulb, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Monitor, bg: '#333333' },
+          { icon: ElementPlusIconsVue.ChatDotRound, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Avatar, bg: '#333333' },
+          { icon: ElementPlusIconsVue.Lightbulb, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Monitor, bg: '#333333' },
+          
+          { icon: ElementPlusIconsVue.ChatDotRound, bg: '#333333' },
+          { icon: ElementPlusIconsVue.Avatar, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Lightbulb, bg: '#333333' },
+          { icon: ElementPlusIconsVue.Monitor, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.ChatDotRound, bg: '#333333' },
+          { icon: ElementPlusIconsVue.Avatar, bg: '#E65100' },
+          
+          { icon: ElementPlusIconsVue.Lightbulb, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Monitor, bg: '#333333' },
+          { icon: ElementPlusIconsVue.ChatDotRound, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Avatar, bg: '#333333' },
+          { icon: ElementPlusIconsVue.Lightbulb, bg: '#E65100' },
+          { icon: ElementPlusIconsVue.Monitor, bg: '#333333' },
+        ]);
+        
+        return {
+          iconMatrix
+        };
+      }
+    });
+    
+    app.use(ElementPlus);
+    
+    for (const [key, component] of Object.entries(ElementPlusIconsVue)) {
+      app.component(key, component);
+    }
+    
+    app.mount('#app');
+  </script>
+</body>
+</html>
